@@ -112,7 +112,12 @@ server rewrites:
 ## Notes
 
 - Fonts (Cormorant Garamond & Jost) are loaded from Google Fonts.
-- Product photography is currently placeholder imagery hosted on a CDN —
-  swap in the brand's own photos in the `PRODUCTS` array when ready.
+- All imagery is self-hosted under `public_html/images/` as optimized WebP
+  (resized + compressed for fast loading; the hero also has a separate
+  cropped mobile version, `custom_hero-mobile.webp`). Product photography is
+  still placeholder imagery — swap in the brand's own photos (as `.webp`,
+  referenced from the `PRODUCTS` / `IMG` data in `script.js`) when ready.
+  If `custom_hero.png` is replaced, regenerate `custom_hero.webp` and
+  `custom_hero-mobile.webp` from it.
 - No analytics, cookies, or tracking are included.
 # Crafts-by-Onele

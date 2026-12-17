@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="images/custom_hero.webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/custom_hero-mobile.webp" media="(max-width:860px)" fetchpriority="high">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -56,12 +58,7 @@
       <span class="hero-eyebrow">Crafts by Onele · Gauteng, South Africa</span>
       <h1>Light Up <em>Your Moments.</em></h1>
       <p>Discover beautifully handcrafted candles designed to bring warmth, elegance and a little luxury into every space, perfect for homes, events & gifting.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#/collection">Explore Our Collection</a>
-        <a class="btn btn-outline-light" href="#/custom-orders">Custom &amp; Corporate Orders</a>
-      </div>
     </div>
-    <div class="hero-scroll" aria-hidden="true">Scroll</div>
   </div>
 
   <!-- BRAND INTRODUCTION -->
@@ -69,7 +66,7 @@
     <div class="container">
       <div class="intro-split">
         <div class="intro-media reveal">
-          <img id="introImg" alt="Handcrafted candles styled in a warm, elegant interior" loading="lazy">
+          <img id="introImg" alt="Handcrafted candles styled in a warm, elegant interior" loading="lazy" decoding="async">
           <div class="frame-tag"><b>Crafted with Love.</b>Designed to Illuminate.</div>
         </div>
         <div class="intro-body">
@@ -90,7 +87,7 @@
 
   <!-- FEATURED COLLECTION -->
   <section class="section section-beige">
-    <div class="container">
+    <div class="container container-wide">
       <div class="section-head center reveal">
         <span class="eyebrow">Featured Collection</span>
         <h2>Signature Pieces, Made by Hand.</h2>
@@ -151,9 +148,9 @@
           <a class="btn btn-gold" href="#/custom-orders">Discuss Your Custom Order</a>
         </div>
         <div class="gift-media reveal d1">
-          <img id="giftImg1" alt="Elegantly packaged candle gift" loading="lazy">
-          <img id="giftImg2" alt="Candle gift set with ribbon" loading="lazy">
-          <img id="giftImg3" alt="Luxury candle presentation" loading="lazy">
+          <img id="giftImg1" alt="Elegantly packaged candle gift" loading="lazy" decoding="async">
+          <img id="giftImg2" alt="Candle gift set with ribbon" loading="lazy" decoding="async">
+          <img id="giftImg3" alt="Luxury candle presentation" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -234,7 +231,7 @@
     <div class="container">
       <div class="story-split">
         <div class="story-media reveal">
-          <img id="storyImg" alt="Handcrafted candle making in the Crafts by Onele studio" loading="lazy">
+          <img id="storyImg" alt="Handcrafted candle making in the Crafts by Onele studio" loading="lazy" decoding="async">
         </div>
         <div class="story-body">
           <span class="eyebrow">Our Story</span>
@@ -342,7 +339,7 @@
     <div class="container">
       <div class="occasion-grid">
         <article class="occasion-card reveal">
-          <div class="occasion-media"><img id="occImg1" alt="Candles styled for a wedding celebration" loading="lazy"></div>
+          <div class="occasion-media"><img id="occImg1" alt="Candles styled for a wedding celebration" loading="lazy" decoding="async"></div>
           <div class="occasion-body">
             <h3>Wedding &amp; Event Favours</h3>
             <p>Beautiful candle gifting ideas for weddings, celebrations and special occasions — tailored to your theme, palette and budget.</p>
@@ -350,7 +347,7 @@
           </div>
         </article>
         <article class="occasion-card reveal d1">
-          <div class="occasion-media"><img id="occImg2" alt="Elegant corporate candle gifts" loading="lazy"></div>
+          <div class="occasion-media"><img id="occImg2" alt="Elegant corporate candle gifts" loading="lazy" decoding="async"></div>
           <div class="occasion-body">
             <h3>Corporate Gifting</h3>
             <p>Thoughtful candle gifts for employees, clients and business partners — with options for branded packaging and personalised touches.</p>
@@ -358,7 +355,7 @@
           </div>
         </article>
         <article class="occasion-card reveal d2">
-          <div class="occasion-media"><img id="occImg3" alt="Personalised candle designs" loading="lazy"></div>
+          <div class="occasion-media"><img id="occImg3" alt="Personalised candle designs" loading="lazy" decoding="async"></div>
           <div class="occasion-body">
             <h3>Personalised Orders</h3>
             <p>Customised designs, packaging and bulk orders for individuals who want something truly one-of-a-kind for their occasion.</p>
@@ -559,10 +556,10 @@
 <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="product-modal">
     <button class="modal-close" id="modalClose" aria-label="Close product details">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
     </button>
     <div class="modal-gallery">
-      <img class="main-img" id="modalMainImg" src="" alt="">
+      <img class="main-img" id="modalMainImg" src="" alt="" decoding="async">
       <div class="thumbs" id="modalThumbs"></div>
     </div>
     <div class="modal-body">
@@ -578,7 +575,6 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.51 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.13.07-1.83-.12a16 16 0 0 1-1.66-.6c-2.92-1.26-4.83-4.2-4.98-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.48.24.58.81 1.99.88 2.13.07.15.12.32.02.5-.1.2-.16.32-.31.5l-.46.53c-.15.15-.31.31-.13.6.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.29.14.46.12.63-.07.17-.2.72-.85.92-1.14.19-.29.38-.24.64-.14.26.09 1.67.78 1.96.93.29.14.48.21.55.34.07.12.07.68-.17 1.35Z"/></svg>
           Enquire on WhatsApp
         </a>
-        <button class="btn btn-outline" id="modalBackBtn" type="button">Back to Collection</button>
       </div>
     </div>
   </div>
