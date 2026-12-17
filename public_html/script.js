@@ -1,14 +1,5 @@
-/* ============================================================
-   CRAFTS BY ONELE — SITE SCRIPT
-   ------------------------------------------------------------
-   OWNER CONFIGURATION — edit the CONFIG block below to update
-   your WhatsApp number, email, product data & messages.
-   ============================================================ */
 const CONFIG = {
-  /* Your WhatsApp number in international format, digits only, no '+'.
-     >>> REPLACE '27XXXXXXXXX' with the real business number <<< */
   whatsappNumber: "27XXXXXXXXX",
-  /* Business email for enquiries. >>> Replace with the real address <<< */
   email: "hello@craftsbyonele.co.za",
   instagram: "https://www.instagram.com/crafts.by.onele/",
   location: "Gauteng, South Africa",
@@ -383,7 +374,7 @@ wireForm("#contactForm", "#contactSuccess", "contact", "#contactEmailBtn");
 
 /* ---------- images per section ---------- */
 const IMG = {
-  hero:      CDN+"ddaa084d6107.jpg",
+  hero:      "images/custom_hero.png", /* local hero image (public_html/images/) */
   intro:     CDN+"7f433ed4978c.jpg",
   gift1:     CDN+"9d1d9a12a0e8.jpg",
   gift2:     CDN+"85bc5519c942.jpg",
