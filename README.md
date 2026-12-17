@@ -1,123 +1,58 @@
-# Crafts by Onele
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Luxury handmade candles & gifting — a static website for **Crafts by Onele**,
-a handmade candle studio in Gauteng, South Africa. The site showcases the
-candle collection, custom & corporate gifting, and lets visitors enquire or
-order directly via WhatsApp / the enquiry form.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-There is no build step and no dependencies: one HTML file, one CSS file,
-one JavaScript file, plus images.
+## About Laravel
 
-## Project structure
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-```
-.
-├── manage.py            # Local dev server (Python standard library only)
-├── vercel.json          # Vercel deployment config (serves public_html/)
-├── README.md            # This file
-└── public_html/         # Everything that is deployed / served
-    ├── index.html       # Page markup (all pages, hash-routed SPA)
-    ├── style.css        # All styles (design system, layout, components)
-    ├── script.js        # All behaviour (routing, products, modal, forms)
-    └── images/          # Local images
-```
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Only the contents of `public_html/` are served — both locally (via
-`manage.py`) and on Vercel (via `vercel.json`).
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Run locally
+## Learning Laravel
 
-Requires Python 3 only — no `pip install`, no build step.
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-```bash
-python manage.py                 # http://localhost:8000 (opens your browser)
-python manage.py --port 3000     # custom port
-python manage.py --no-open       # don't auto-open the browser
-python manage.py --host 0.0.0.0  # listen on all interfaces (e.g. for testing on a phone)
-python manage.py --help          # all options
-```
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-Stop the server with `Ctrl+C`.
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-> `python3 manage.py ...` works too, on systems where `python` points to
-> Python 2 or is not available.
+## Agentic Development
 
-## Deploy on Vercel
-
-`vercel.json` at the repo root is already configured for this static site:
-
-- No framework, install, or build command (`null` — there is nothing to build)
-- `outputDirectory` is set to `public_html`, so Vercel serves that folder
-- Clean URLs, long-lived caching for `/images/`, and basic security headers
-
-Deploy either way:
-
-**From the dashboard**
-
-1. Push this folder to a Git repo (GitHub/GitLab/Bitbucket).
-2. In [Vercel](https://vercel.com), **Add New → Project** and import the repo.
-3. Leave the settings as-is (Vercel reads `vercel.json`); Root Directory = repo root.
-4. Deploy. Every push to the production branch then redeploys automatically.
-
-**From the CLI**
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
 ```bash
-npx vercel        # preview deployment
-npx vercel --prod # production deployment
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
-## Deploy anywhere else (shared hosting / cPanel)
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-Upload the **contents** of `public_html/` (i.e. `index.html`, `style.css`,
-`script.js`, and `images/`) to the web root (`public_html/`, `www/`, or
-`htdocs/` depending on the host).
-`manage.py`, `vercel.json`, and this README are not needed on the server.
+## Contributing
 
-## Editing the site
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-| What | Where |
-| --- | --- |
-| Page markup | `public_html/index.html` (`<body>` sections) |
-| All styling | `public_html/style.css` |
-| Business details (WhatsApp number, email, Instagram, location) | `CONFIG` object at the top of `public_html/script.js` (`whatsappNumber`, `email`, …) |
-| Products (name, price, images, sizes, fragrances, colours, availability) | `PRODUCTS` array in `script.js`, under the “PRODUCT DATA” comment |
-| Product categories / filters | `CATEGORIES` array in `script.js` |
-| Pre-filled WhatsApp messages | `WA_MESSAGES` in `script.js` |
+## Code of Conduct
 
-> ⚠️ **Before going live:** replace the placeholder WhatsApp number
-> (`27XXXXXXXXX` in `CONFIG.whatsappNumber`) with the real business number
-> (country code + number, digits only, e.g. `27721234567`), and confirm the
-> email address. Product prices are placeholders — they currently show
-> “Price on enquiry”.
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-Local images should go in `public_html/images/` and be referenced as
-`images/<filename>` (they are cached for a year on Vercel — use a new
-filename when replacing an image so visitors get the new one).
+## Security Vulnerabilities
 
-## Pages
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-The site is a single-page app with hash routing, so all page markup lives in
-`index.html` (with behaviour in `script.js`) and loads instantly with no
-server rewrites:
+## License
 
-- **Home** (`#/`) — hero, philosophy, featured collection, why choose us,
-  custom & corporate gifting, Instagram strip
-- **Our Collection** (`#/collection`) — filterable/sortable product grid with
-  a product detail modal
-- **About Us** (`#/about`) — brand story, craftsmanship, values, gallery
-- **Custom Orders** (`#/custom-orders`) — wedding favours, corporate gifting,
-  personalised orders + enquiry form
-- **Contact** (`#/contact`) — contact details + enquiry form
-
-## Notes
-
-- Fonts (Cormorant Garamond & Jost) are loaded from Google Fonts.
-- All imagery is self-hosted under `public_html/images/` as optimized WebP
-  (resized + compressed for fast loading; the hero also has a separate
-  cropped mobile version, `custom_hero-mobile.webp`). Product photography is
-  still placeholder imagery — swap in the brand's own photos (as `.webp`,
-  referenced from the `PRODUCTS` / `IMG` data in `script.js`) when ready.
-  If `custom_hero.png` is replaced, regenerate `custom_hero.webp` and
-  `custom_hero-mobile.webp` from it.
-- No analytics, cookies, or tracking are included.
-# Crafts-by-Onele
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
