@@ -17,7 +17,7 @@
     <div class="container">
       <div class="intro-split">
         <div class="intro-media reveal">
-          <img id="introImg" src="{{ asset(\'images/7f433ed4978c.webp\') }}" alt="Handcrafted candles styled in a warm, elegant interior" loading="lazy" decoding="async">
+          <img id="introImg" src="{{ asset('images/7f433ed4978c.webp') }}" alt="Handcrafted candles styled in a warm, elegant interior" loading="lazy" decoding="async">
           <div class="frame-tag"><b>Crafted with Love.</b>Designed to Illuminate.</div>
         </div>
         <div class="intro-body">
@@ -103,9 +103,9 @@
           <a class="btn btn-gold" href="{{ route('custom') }}">Discuss Your Custom Order</a>
         </div>
         <div class="gift-media reveal d1">
-          <img id="giftImg1" src="{{ asset(\'images/9d1d9a12a0e8.webp\') }}" alt="Elegantly packaged candle gift" loading="lazy" decoding="async">
-          <img id="giftImg2" src="{{ asset(\'images/85bc5519c942.webp\') }}" alt="Candle gift set with ribbon" loading="lazy" decoding="async">
-          <img id="giftImg3" src="{{ asset(\'images/3ddd0a7fe8f6.webp\') }}" alt="Luxury candle presentation" loading="lazy" decoding="async">
+          <img id="giftImg1" src="{{ asset('images/9d1d9a12a0e8.webp') }}" alt="Elegantly packaged candle gift" loading="lazy" decoding="async">
+          <img id="giftImg2" src="{{ asset('images/85bc5519c942.webp') }}" alt="Candle gift set with ribbon" loading="lazy" decoding="async">
+          <img id="giftImg3" src="{{ asset('images/3ddd0a7fe8f6.webp') }}" alt="Luxury candle presentation" loading="lazy" decoding="async">
         </div>
       </div>
     </div>

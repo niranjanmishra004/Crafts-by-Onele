@@ -15,7 +15,7 @@
     <div class="container">
       <div class="occasion-grid">
         <article class="occasion-card reveal">
-          <div class="occasion-media"><img id="occImg1" src="{{ asset(\'images/298ec4150c1e.webp\') }}" alt="Candles styled for a wedding celebration" loading="lazy" decoding="async"></div>
+          <div class="occasion-media"><img id="occImg1" src="{{ asset('images/298ec4150c1e.webp') }}" alt="Candles styled for a wedding celebration" loading="lazy" decoding="async"></div>
           <div class="occasion-body">
             <h3>Wedding &amp; Event Favours</h3>
             <p>Beautiful candle gifting ideas for weddings, celebrations and special occasions — tailored to your theme, palette and budget.</p>
@@ -23,7 +23,7 @@
           </div>
         </article>
         <article class="occasion-card reveal d1">
-          <div class="occasion-media"><img id="occImg2" src="{{ asset(\'images/21727b672f6e.webp\') }}" alt="Elegant corporate candle gifts" loading="lazy" decoding="async"></div>
+          <div class="occasion-media"><img id="occImg2" src="{{ asset('images/21727b672f6e.webp') }}" alt="Elegant corporate candle gifts" loading="lazy" decoding="async"></div>
           <div class="occasion-body">
             <h3>Corporate Gifting</h3>
             <p>Thoughtful candle gifts for employees, clients and business partners — with options for branded packaging and personalised touches.</p>
@@ -31,7 +31,7 @@
           </div>
         </article>
         <article class="occasion-card reveal d2">
-          <div class="occasion-media"><img id="occImg3" src="{{ asset(\'images/567aa7bf3282.webp\') }}" alt="Personalised candle designs" loading="lazy" decoding="async"></div>
+          <div class="occasion-media"><img id="occImg3" src="{{ asset('images/567aa7bf3282.webp') }}" alt="Personalised candle designs" loading="lazy" decoding="async"></div>
           <div class="occasion-body">
             <h3>Personalised Orders</h3>
             <p>Customised designs, packaging and bulk orders for individuals who want something truly one-of-a-kind for their occasion.</p>

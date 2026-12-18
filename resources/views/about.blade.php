@@ -15,7 +15,7 @@
     <div class="container">
       <div class="story-split">
         <div class="story-media reveal">
-          <img id="storyImg" src="{{ asset(\'images/92af85071a5a.webp\') }}" alt="Handcrafted candle making in the Crafts by Onele studio" loading="lazy" decoding="async">
+          <img id="storyImg" src="{{ asset('images/92af85071a5a.webp') }}" alt="Handcrafted candle making in the Crafts by Onele studio" loading="lazy" decoding="async">
         </div>
         <div class="story-body">
           <span class="eyebrow">Our Story</span>

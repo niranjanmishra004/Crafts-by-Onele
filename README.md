@@ -1,58 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Crafts by Onele — Laravel Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Luxury handmade candles & gifting website for **Crafts by Onele** (Gauteng,
+South Africa), built as a full Laravel application: server-rendered Blade
+pages, named routes, a controller, and a PHP product catalogue. Enquiries
+still go out via WhatsApp / email from the browser forms, exactly as before.
 
-## About Laravel
+## Quick start
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Requirements: PHP 8.5+ (with Composer), and a working PHP setup in PATH.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+touch database/database.sqlite   # only needed the first time
+php artisan migrate --no-interaction
+PHP_CLI_SERVER_WORKERS=8 php artisan serve   # http://127.0.0.1:8000 (fast, parallel asset loading)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+> Plain `php artisan serve` also works, but the built-in server then handles
+> requests one-by-one, which feels slow with many images. The
+> `PHP_CLI_SERVER_WORKERS` flag (Linux/macOS) parallelises it.
 
-## Contributing
+> The SQLite database is only used for Laravel's built-in session/cache
+> tables — the shop catalogue itself lives in PHP (see below), so no
+> database seeding is needed.
+>
+> If the site returns a 500 about a missing database file, run the
+> `touch` + `migrate` steps above.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Pages & routes
 
-## Code of Conduct
+| URL             | Route name  | View                          | Controller action      |
+| --------------- | ----------- | ----------------------------- | ---------------------- |
+| `/`             | `home`      | `resources/views/home.blade.php` | `SiteController@home` |
+| `/collection`   | `collection`| `resources/views/collection.blade.php` | `SiteController@collection` |
+| `/about`        | `about`     | `resources/views/about.blade.php` | `SiteController@about` |
+| `/custom-orders`| `custom`    | `resources/views/custom-orders.blade.php` | `SiteController@customOrders` |
+| `/contact`      | `contact`   | `resources/views/contact.blade.php` | `SiteController@contact` |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Routes are defined in `routes/web.php`; the shared header, footer, product
+modal and WhatsApp float live in `resources/views/layouts/app.blade.php`.
+Product cards are rendered by `resources/views/partials/product-card.blade.php`.
 
-## Security Vulnerabilities
+## Editing the site
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| What | Where |
+| --- | --- |
+| Products (name, price, images, sizes, fragrances, colours, availability) & categories | `app/Support/ProductCatalog.php` — single source of truth, used by the Blade views and passed to the frontend script for the modal/filters |
+| Page content | `resources/views/*.blade.php` (layout-wide header/footer/modal in `layouts/app.blade.php`) |
+| Business details (WhatsApp number, email, Instagram) | `CONFIG` object in `public/js/script.js` |
+| Styling | `public/css/style.css` |
+| Images | `public/images/` (optimized WebP; hero also has `custom_hero.webp` + cropped `custom_hero-mobile.webp` — regenerate both if `custom_hero.png` changes) |
 
-## License
+> ⚠️ **Before going live:** replace the placeholder WhatsApp number
+> (`27XXXXXXXXX` in `script.js` CONFIG) with the real business number
+> (digits only, e.g. `27721234567`), and confirm the email address.
+> Product prices are placeholders ("Price on enquiry").
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+CSS/JS are plain files under `public/` served directly by Laravel — there is
+no build step (no Vite/npm needed to view or deploy the site). Fonts
+(Cormorant Garamond & Jost, latin subsets) are self-hosted in `public/fonts/`
+with `font-display: swap` — no external font requests.
+
+## Tests
+
+```bash
+php artisan test            # page smoke tests (tests/Feature/SitePagesTest.php)
+vendor/bin/pint --dirty     # formatting
+```
+
+## Deployment notes
+
+- Point the web server document root at the **`public/`** directory
+  (standard Laravel deployment). Never expose the project root.
+- Run `composer install --no-dev --optimize-autoloader` on the server,
+  copy `.env` with production values (run `php artisan key:generate`),
+  create `database/database.sqlite` and run `php artisan migrate`.
+- `storage/` and `bootstrap/cache/` must be writable by the web server.

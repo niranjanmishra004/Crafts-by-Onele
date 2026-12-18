@@ -9,11 +9,11 @@
 <meta property="og:title" content="Crafts by Onele — Luxury Handmade Candles & Gifting">
 <meta property="og:description" content="Handcrafted candles designed to bring warmth, elegance and a little luxury into every space. Gauteng, South Africa.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23171717'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23C5A46D' font-family='Georgia,serif' font-style='italic'%3EO%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+<link rel="icon" type="image/webp" href="{{ asset('images/logo-round.webp') }}">
+<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/cormorant-garamond-normal-500.woff2') }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/jost-normal-300.woff2') }}" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}">
 <link rel="preload" as="image" href="{{ asset('images/custom_hero.webp') }}" media="(min-width:861px)" fetchpriority="high">
 <link rel="preload" as="image" href="{{ asset('images/custom_hero-mobile.webp') }}" media="(max-width:860px)" fetchpriority="high">
 </head>
@@ -23,8 +23,7 @@
 <header class="site-nav" id="siteNav">
   <div class="container">
     <a href="{{ route('home') }}" class="brand" aria-label="Crafts by Onele — Home">
-      <span class="brand-mark" aria-hidden="true">O</span>
-      <span class="brand-name"><span class="n1">Crafts by Onele</span><span class="n2">Handmade Candles</span></span>
+      <img class="brand-logo" src="{{ asset('images/logo-round.webp') }}" alt="Crafts by Onele" width="88" height="88">
     </a>
     <nav aria-label="Primary">
       <ul class="nav-links">
@@ -57,8 +56,7 @@
     <div class="footer-top">
       <div class="footer-about">
         <a href="{{ route('home') }}" class="brand" aria-label="Crafts by Onele — Home">
-          <span class="brand-mark" aria-hidden="true">O</span>
-          <span class="brand-name"><span class="n1">Crafts by Onele</span><span class="n2">Handmade Candles</span></span>
+          <img class="brand-logo" src="{{ asset('images/logo-round.webp') }}" alt="Crafts by Onele" width="76" height="76">
         </a>
         <p>Handcrafted luxury candles made with love in Gauteng, South Africa. Designed to bring warmth, elegance and a little luxury into every space.</p>
         <a class="btn btn-ghost" href="{{ route('collection') }}" style="padding:.7rem 1.4rem;font-size:.68rem">Browse Collection</a>
@@ -145,6 +143,6 @@
 </a>
 
 <script>window.PRODUCTS_DATA = @json($products); window.CATEGORIES_DATA = @json($categories);</script>
-<script src="{{ asset('js/script.js') }}"></script>
+<script src="{{ asset('js/script.js') }}?v={{ filemtime(public_path('js/script.js')) }}"></script>
 </body>
 </html>

@@ -24,7 +24,9 @@ class SiteController extends Controller
 
     public function collection(): View
     {
-        return view('collection');
+        return view('collection', [
+            'products' => ProductCatalog::all(),
+        ]);
     }
 
     public function about(): View
